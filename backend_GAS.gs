@@ -164,7 +164,6 @@ function doPost(e) {
     const allowedModels = [
       'gemini-3.8-flash',
       'gemini-3-flash-preview',
-      'gemini-3.7-flash',
       'gemini-3.1-pro-preview'
     ];
 

@@ -1,4 +1,4 @@
-const APP_VERSION = '3.1.9';
+const APP_VERSION = '3.1.10';
 const CACHE_NAME = `clear-maker3-cache-v${APP_VERSION}`;
 
 const LOCAL_ASSETS = [

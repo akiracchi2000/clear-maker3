@@ -31,6 +31,9 @@ Clear Maker 3は、Google Geminiモデルを活用して、生徒の答案画像
 
 ## 更新履歴 (Changelog)
 
+### v3.1.10 (2026-12-13)
+* モデル一覧から Gemini 3.7 Flash を削除しました。
+
 ### v3.1.9 (2026-12-13)
 * 既定モデルを Gemini 3.8 Flash に変更しました。更新後の初回起動時に切り替わります。
 
@@ -467,13 +470,18 @@ function init() {
     setupEventListeners();
     // Update version tag on load
     if (elements.versionTag) {
-        elements.versionTag.textContent = 'v3.1.9';
+        elements.versionTag.textContent = 'v3.1.10';
     }
 }
 
 function loadSettings() {
     state.apiKey = localStorage.getItem('gemini_api_key') || '';
-    state.model = localStorage.getItem('gemini_model_v319') || 'gemini-3.8-flash';
+    const savedModel = localStorage.getItem('gemini_model_v319');
+    if (Array.from(elements.modelSelect.options).some(option => option.value === savedModel)) {
+        state.model = savedModel;
+    } else if (savedModel) {
+        localStorage.setItem('gemini_model_v319', state.model);
+    }
     state.currentSubject = localStorage.getItem('current_subject') || 'other';
 
     // Load Theme
