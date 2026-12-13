@@ -14,7 +14,7 @@ const README_CONTENT = `# Clear Maker 3
 
 **AIを活用した答案添削・解説作成支援ツール**
 
-Clear Maker 3は、Google Gemini Proモデルを活用して、生徒の答案画像と、問題・模範解答の画像またはソースを元に、高度な添削と解説を自動生成するWebアプリケーションです。
+Clear Maker 3は、Google Geminiモデルを活用して、生徒の答案画像と、問題・模範解答の画像またはソースを元に、高度な添削と解説を自動生成するWebアプリケーションです。
 
 ## 主な機能
 
@@ -30,6 +30,9 @@ Clear Maker 3は、Google Gemini Proモデルを活用して、生徒の答案�
 *   **プライバシー重視**: APIキーはローカルストレージに保存され、サーバーには送信されません。
 
 ## 更新履歴 (Changelog)
+
+### v3.1.9 (2026-12-13)
+* 既定モデルを Gemini 3.8 Flash に変更しました。更新後の初回起動時に切り替わります。
 
 ### v3.1.8 (2026-10-12)
 *   **[修正] 丸数字の表示を改善**:
@@ -441,7 +444,7 @@ let state = {
     pendingPasteFiles: [], // Store files waiting for zone selection
     theme: 'dark', // 'dark' or 'light'
     apiKey: '',
-    model: 'gemini-3.1-pro-preview',
+    model: 'gemini-3.8-flash',
     // New File State
     files: {
         question: [],
@@ -464,13 +467,13 @@ function init() {
     setupEventListeners();
     // Update version tag on load
     if (elements.versionTag) {
-        elements.versionTag.textContent = 'v3.1.8';
+        elements.versionTag.textContent = 'v3.1.9';
     }
 }
 
 function loadSettings() {
     state.apiKey = localStorage.getItem('gemini_api_key') || '';
-    state.model = localStorage.getItem('gemini_model') || 'gemini-3.1-pro-preview';
+    state.model = localStorage.getItem('gemini_model_v319') || 'gemini-3.8-flash';
     state.currentSubject = localStorage.getItem('current_subject') || 'other';
 
     // Load Theme
@@ -519,7 +522,7 @@ function saveSettings() {
     state.model = model;
 
     localStorage.setItem('gemini_api_key', key);
-    localStorage.setItem('gemini_model', model);
+    localStorage.setItem('gemini_model_v319', model);
 
     toggleModal(elements.settingsModal, false);
 }

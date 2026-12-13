@@ -160,8 +160,9 @@ function doPost(e) {
     const isOcrRequest = requestData.isOcrRequest || false;
     const isModelAnswerMode = requestData.isModelAnswerMode || false;
     const enableMarkers = requestData.enableMarkers || false;
-    const requestedModel = requestData.model || 'gemini-3-flash-preview';
+    const requestedModel = requestData.model || 'gemini-3.8-flash';
     const allowedModels = [
+      'gemini-3.8-flash',
       'gemini-3-flash-preview',
       'gemini-3.7-flash',
       'gemini-3.1-pro-preview'
@@ -175,7 +176,7 @@ function doPost(e) {
     // フロント側で選択されたモデルを、OCRと通常解説の両方で使用する
     const modelStr = allowedModels.includes(requestedModel)
       ? requestedModel
-      : 'gemini-3-flash-preview';
+      : 'gemini-3.8-flash';
     const temperature = isOcrRequest ? 0.1 : 0.4;
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelStr}:generateContent?key=${apiKey}`;
 
